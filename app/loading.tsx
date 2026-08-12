@@ -1,7 +1,9 @@
 export default function Loading() {
   return (
-    <div className=' loading_logo'>
-      <p style={{ color: 'gray' }}>⏳ Loading...</p>
+    <div className="flex min-h-screen items-center justify-center">
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-3">
+        Loading
+      </p>
     </div>
-  )
+  );
 }

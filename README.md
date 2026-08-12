@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdhul Rahim Sheikh M — portfolio
 
-## Getting Started
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4.
 
-First, run the development server:
+The design merges the original portfolio's visual language (serif hero,
+accordion experience, image-card project section, numbered Philosophy grid)
+with real content. Project content is no longer hardcoded — it lives in a
+JSON file, editable through a built-in admin panel. No database.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then set ADMIN_PASSWORD in .env.local
+npm run dev                   # http://localhost:3000
+npm run build                 # production build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing project content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Two ways:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Admin panel** — go to `/admin`, sign in with `ADMIN_PASSWORD`. List,
+   create, edit, and delete projects through a form. Changes write to
+   `content/projects.json` and appear on the site on the next page load —
+   no rebuild needed.
+2. **Directly** — edit `content/projects.json` by hand. It's a plain array,
+   documented by the `Project` type in `lib/project-types.ts`.
 
-## Learn More
+**Where this works:** writing to `content/projects.json` requires a
+filesystem that persists between requests — `next start` on a VPS, a Docker
+container with a mounted volume, or local development. It will **not**
+persist on Vercel or most serverless hosts (read-only or ephemeral
+filesystem) — admin edits there would appear to save, then vanish on the
+next cold start. See `MIGRATION.md` for more.
 
-To learn more about Next.js, take a look at the following resources:
+## How it's organised
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+content/
+  projects.json         all project content — the data store
+  portfolio.ts           everything else: profile, hero copy, experience,
+                          philosophy, skills, contact
+lib/
+  project-types.ts        Project type + pure helpers (emptyProject, slugify)
+                           — safe to import from client components
+  projects.ts              readProjects/writeProjects/upsertProject/etc —
+                           touches the filesystem, server-only
+app/
+  page.tsx                 server component: reads projects, renders
+                            PortfolioClient
+  projects/[slug]/page.tsx  project detail page — full case-study layout
+                            or a lighter write-up, based on `featured`
+  admin/
+    login/page.tsx          password form
+    page.tsx                 project list (view/edit/delete)
+    new/page.tsx              create form
+    [slug]/page.tsx           edit form
+  api/
+    admin/login, logout       sets/clears the auth cookie
+    projects, projects/[slug] CRUD for project content
+proxy.ts                  gates /admin/* and /api/projects/* behind the
+                           admin cookie (Next 16's middleware convention)
+components/
+  site/PortfolioClient.tsx  the interactive homepage (nav, hero, accordion,
+                            project tiles, philosophy) — receives projects
+                            as a prop
+  site/PipelineStrip.tsx     the SVG workflow diagram
+  site/Contact.tsx           dark contact band + footer
+  admin/ProjectForm.tsx      the create/edit form — every Project field,
+                             with add/remove rows for the repeatable
+                             sections
+  admin/DeleteButton.tsx,
+  admin/LogoutButton.tsx     small client-side actions
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## The Project shape
 
-## Deploy on Vercel
+Defined in `lib/project-types.ts`. Every field the admin form edits:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Field | What it's for |
+|---|---|
+| `slug` | URL: `/projects/<slug>` |
+| `featured` | `true` → full case-study layout (workflow diagram, architecture, outcomes). `false` → shorter write-up |
+| `kicker` | Small label above the title — "System 01", "Earlier project" |
+| `title`, `oneLine`, `content` | Title, short description (tile + subtitle), long description |
+| `images` | `{ src, alt }[]` — reference a path already in `/public` or a full URL. No upload; add the file yourself first |
+| `githubLink`, `liveLink` | Optional links shown on the detail page |
+| `meta` | `{ key, value }[]` — small facts near the title (Role, Ownership, …) |
+| `pipelines` | Workflow diagram data — edited as raw JSON in the admin form (the one field without a row editor) |
+| `architecture`, `challenges` | `{ term, body }[]` — shown only for featured projects |
+| `outcomes` | `{ value, label, proof }[]` — `proof` should say measured / simulated / projected / delivered |
+| `outcomeNote` | Optional caption below the outcomes grid |
+| `stack` | `{ title, items: string[] }[]` — grouped tech tags |
+| `tags` | Flat tag list — shown as chips on the homepage tile |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Admin auth
+
+A single shared password (`ADMIN_PASSWORD` in the environment), checked in
+`app/api/admin/login/route.ts`, sets an httpOnly cookie. `proxy.ts` checks
+that cookie on every `/admin/*` page and `/api/projects/*` request. There's
+no user database — it's one password for one admin, which matches a personal
+portfolio. Don't reuse a password you use elsewhere.
+
+## Before deploying
+
+1. Set `ADMIN_PASSWORD` in your environment (required — login refuses to
+   work without it).
+2. Put your résumé PDF in `public/` and update `profile.resume` in
+   `content/portfolio.ts`.
+3. Replace `metadataBase` in `app/layout.tsx` with your real domain.
+4. Add an OpenGraph image at `app/opengraph-image.png` (1200×630).
+5. Confirm your host has a persistent, writable filesystem if you plan to
+   use the admin panel in production (see above).
+
+## Aurora background
+
+A single fixed, full-viewport WebGL canvas runs behind the entire site — a
+soft, slowly flowing noise field (not a static gradient), tuned to a pale
+palette so it reads as ambient texture on the white background rather than
+a decoration competing with the content.
+
+- `public/aurora-background.js` — the effect itself, framework-free WebGL.
+- `components/site/AuroraBackground.tsx` — mounts it, with defaults chosen
+  for this site (pale palette, low opacity, slow/gentle motion).
+- Loaded once in `app/layout.tsx` via `next/script`, applies site-wide.
+
+To change the feel, edit the defaults in `AuroraBackground.tsx`:
+
+| Prop | Default | Effect |
+|---|---|---|
+| `colors` | pale periwinkle/peach/soft-blue/white | The 4-stop palette |
+| `opacity` | `0.65` | How strongly it shows through — this is the main "how much" control |
+| `mouseStrength` | `0.22` | How much the pointer drags the field (desktop only; auto-disabled on touch) |
+| `speed` | `0.15` | Ambient flow speed |
+| `rippleStrength` | `0.012` | Click/tap ripple amplitude |
+
+Respects `prefers-reduced-motion` (renders one static frame instead of
+animating) and falls back to a static gradient if WebGL isn't available.
+
+**If you add new pages or sections:** don't give the root wrapper element an
+opaque `background-color` (no `bg-white`, `bg-paper`, etc. on the outermost
+div) — that will sit on top of the fixed aurora canvas and hide it
+completely, the way it did on every page until this got fixed. `<body>`
+already provides the white base; individual cards/panels that need to stay
+solid (like the project tiles or the dark contact band) are fine to keep
+their own background — it's specifically the full-page wrapper that must
+stay transparent.
+
+## Design tokens
+
+Defined in `app/globals.css` under `@theme`. Type: Fraunces (serif hero),
+Archivo (diagram labels), Public Sans (body), IBM Plex Mono (tags, diagram
+text), all self-hosted through `next/font`.
+
+## What changed, and why
+
+See `MIGRATION.md` for the full history: the original template's audit, the
+design merge, and this session's move from hardcoded content to a file-backed,
+admin-editable store.

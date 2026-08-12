@@ -1,75 +1,165 @@
 @import "tailwindcss";
 
+/* ============================================================
+   DESIGN TOKENS
+   Carried over from the case-study rebuild: white paper, cool
+   grey structure, three accents each with one fixed meaning.
+     signal  -> machine-verified / structured plane
+     verify  -> measured outcomes only
+     warm    -> the human side of a system (a question, a problem)
+   ============================================================ */
 @theme inline {
-  --color-token-dark-green: #000000;
-  --color-token-light-green: #666666;
-  --color-token-light-bg: #ffffff;
+  --color-paper: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-surface-2: #edf0f5;
+  --color-ink: #0b0e14;
+  --color-ink-2: #39424f;
+  --color-ink-3: #6b7684;
+  --color-rule: #e2e7ee;
+  --color-rule-strong: #cdd5e0;
+  --color-signal: #1e3be0;
+  --color-signal-soft: #edf0fe;
+  --color-signal-line: #bcc7f7;
+  --color-verify: #0a7050;
+  --color-verify-soft: #e9f5f0;
+  --color-verify-line: #b4d8c9;
+  --color-warm: #a9540b;
+  --color-warm-soft: #fbf1e7;
+  --color-warm-line: #e2c39f;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: #ffffff;
-  color: #000000;
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   margin: 0;
-  padding: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
 
-/* Subtle Noise Overlay */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- from the original design: paper texture ---------- */
 .noise-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.035;
+  background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+}
+
+/* ---------- from the original design: scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* ---------- signature element carried from the case-study rebuild ---------- */
+.flow-line {
+  stroke-dasharray: 5 13;
+  animation: flow 1.4s linear infinite;
+}
+@keyframes flow {
+  to { stroke-dashoffset: -18; }
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+/* ---------- aurora background ----------
+   A single fixed, full-viewport canvas behind the whole site (z-index -1
+   sits it below all normal in-flow content per CSS stacking rules, above
+   the plain body background-color). Opacity is set inline on the element
+   (see AuroraBackground.tsx) so it reads as a soft wash, not a solid layer.
+   100dvh falls back gracefully — browsers that don't support dvh simply
+   keep the 100vh set first. */
+.aurora-fixed {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
+  z-index: -1;
+  display: block;
+  transform: translateZ(0);
   pointer-events: none;
-  z-index: 9998;
-  opacity: 0.04;
-  background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
 }
 
-/* Base Reveal Animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+.aurora-container {
+  position: relative;
+  overflow: hidden;
 }
 
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
+.aurora-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
 }
 
-/* Stagger delays */
-.delay-100 {
-  transition-delay: 100ms;
-}
-.delay-200 {
-  transition-delay: 200ms;
-}
-.delay-300 {
-  transition-delay: 300ms;
+.aurora-content {
+  position: relative;
+  z-index: 1;
 }
 
-/* Grid transition */
-.transition-\[grid-template-rows\] {
-  transition-property: grid-template-rows;
-}
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-rule-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-3); }
 
-/* Hide scrollbar for cleaner look if desired */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f1f1; 
-}
-::-webkit-scrollbar-thumb {
-  background: #ccc; 
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #888; 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flow-line { animation: none; stroke-dasharray: 0; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

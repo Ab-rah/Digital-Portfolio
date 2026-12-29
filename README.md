@@ -2,6 +2,8 @@
 
 A personal portfolio and project case-study site with a built-in admin panel, so project content can be edited without touching code or redeploying. Content lives in a single JSON file — no database.
 
+![Digital Portfolio home page](docs/screenshot.png)
+
 ## Features
 
 - **Case-study project pages** — featured projects get a full layout (workflow diagram, architecture notes, challenges, outcomes); others get a lighter write-up, driven by one typed `Project` shape.

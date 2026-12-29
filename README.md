@@ -4,6 +4,8 @@ A personal portfolio and project case-study site with a built-in admin panel, so
 
 ![Digital Portfolio home page](docs/screenshot.png)
 
+[Project guide and source map](./project.md)
+
 ## Features
 
 - **Case-study project pages** — featured projects get a full layout (workflow diagram, architecture notes, challenges, outcomes); others get a lighter write-up, driven by one typed `Project` shape.
@@ -15,7 +17,7 @@ A personal portfolio and project case-study site with a built-in admin panel, so
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     V[Visitor] --> N[Next.js App Router]
     N --> P[content/projects.json]
     N --> C[content/portfolio.ts<br/>profile, skills, contact]
@@ -25,6 +27,20 @@ flowchart LR
     PX[proxy.ts<br/>route gate] -.-> AD
     PX -.-> API
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Open a project link"]) --> B["Resolve the project from JSON"]
+    B --> C{"Matching slug?"}
+    C -->|Yes| D["Render its case study"]
+    C -->|No| E["Display the missing page"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Edit a disposable project in a writable development copy. Reload the public route and verify the edit survives a restart. Check storage persistence before deploying to an ephemeral host.
 
 ## Tech stack
 

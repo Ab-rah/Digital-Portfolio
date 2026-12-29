@@ -256,7 +256,7 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
             <span className="font-sans text-2xl font-light text-gray-300 md:text-4xl">R&amp;D &rsquo;26</span>
           </div>
           <p ref={registerReveal} className="reveal mb-16 max-w-xl font-sans text-gray-500">
-            Each tile opens a full project page — problem, architecture, workflow diagram and outcomes for the two production systems; a shorter write-up for the earlier ones.
+            Explore how I handle permissions in AI systems, trace failures in data pipelines and keep checkout consistent when inventory changes.
           </p>
 
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 md:grid-cols-2">
@@ -288,7 +288,7 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
                     ))}
                   </div>
                   <span className="inline-flex items-center gap-2 border-b border-black pb-1 text-xs font-semibold uppercase tracking-widest text-black transition-all group-hover:border-gray-500 group-hover:text-gray-500">
-                    View project
+                    {project.studyLink ? "Explore study" : "View project"}
                     <ArrowRight size={14} className="transform -rotate-45" />
                   </span>
                 </div>

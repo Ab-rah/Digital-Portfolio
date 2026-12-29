@@ -57,6 +57,7 @@ export interface Project {
   /** The longer write-up: what it does, the problem it solves. */
   content: string;
   images: ProjectImage[];
+  studyLink?: string;
   githubLink: string;
   liveLink: string;
   meta: MetaItem[];

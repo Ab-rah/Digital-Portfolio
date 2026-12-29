@@ -52,7 +52,13 @@ export default async function ProjectPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const hasLinks = project.githubLink || project.liveLink;
+  const study = project.studyLink && (
+    <a href={project.studyLink} target="_blank" rel="noopener noreferrer"
+       className="border-b border-black pb-1 text-xs font-semibold uppercase tracking-widest text-black no-underline transition-colors hover:border-gray-500 hover:text-gray-500">
+      Read case study ↗
+    </a>
+  );
+  const hasLinks = study || project.githubLink || project.liveLink;
 
   // ---- Lighter layout for non-featured projects ----
   if (!project.featured) {
@@ -89,6 +95,7 @@ export default async function ProjectPage({
 
           {hasLinks && (
             <div className="mt-8 flex flex-wrap gap-3">
+              {study}
               {project.githubLink && (
                 <a href={project.githubLink} target="_blank" rel="noopener noreferrer"
                    className="inline-flex items-center gap-2 border-b border-black pb-1 text-xs font-semibold uppercase tracking-widest text-black no-underline transition-colors hover:border-gray-500 hover:text-gray-500">
@@ -141,7 +148,8 @@ export default async function ProjectPage({
             </span>
           ))}
           {hasLinks && (
-            <span className="ml-auto flex gap-4">
+            <span className="ml-auto flex flex-wrap gap-4">
+              {study}
               {project.githubLink && (
                 <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="text-black no-underline hover:text-gray-500">
                   GitHub ↗

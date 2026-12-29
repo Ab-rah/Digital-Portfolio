@@ -36,7 +36,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const description =
-  "Full-stack engineer and software architect. I design and build retrieval, analytics and data platforms end to end — RAG pipelines, NL-to-SQL, and legacy modernisation.";
+  "Senior Software Developer. I design and build retrieval, analytics and data platforms end to end — RAG pipelines, NL-to-SQL, and legacy modernisation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://example.com"), // TODO: replace with your deployed domain
@@ -75,7 +75,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: "Software Development Engineer 2 (R&D)",
+  jobTitle: profile.title,
   email: `mailto:${profile.email}`,
   worksFor: { "@type": "Organization", name: profile.current.org },
   sameAs: [profile.github, profile.linkedin],

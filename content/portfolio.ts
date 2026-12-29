@@ -11,7 +11,7 @@ export const profile = {
   name: "Abdhul Rahim Sheikh M",
   shortName: "Abdhul Rahim",
   role: "SDE 2 · R&D",
-  title: "Full-stack engineer & software architect",
+  title: "Senior Software Developer",
   email: "mbabdhulrahim@gmail.com",
   github: "https://github.com/Ab-rah",
   linkedin: "https://linkedin.com/in/abdhul-rahim-sheikh-822027222",
@@ -46,10 +46,10 @@ export const hero = {
 
 /** Two-line serif treatment — the original site's headline rhythm, true content. */
 export const heroLines = {
-  line1Bold: "I'm Abdhul, a full-stack engineer",
-  line1Grey: "who architects systems.",
-  line2Bold: "Building",
-  line2Grey: "retrieval, analytics & platforms end to end.",
+  line1Bold: "I'm Abdhul,",
+  line1Grey: "Senior Software Developer.",
+  line2Bold: "I build",
+  line2Grey: "data platforms and AI applications.",
 };
 
 export const nav = [

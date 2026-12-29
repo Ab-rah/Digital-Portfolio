@@ -204,7 +204,8 @@
       "Pydantic v2",
       "sqlparse (AST)",
       "ARQ workers"
-    ]
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/01-nl-to-sql.md"
   },
   {
     "slug": "docx-chatbot",
@@ -441,17 +442,72 @@
       "uvicorn",
       "async/await",
       "PyMuPDF"
-    ]
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/02-enterprise-rag-pii-masking.md"
+  },
+  {
+    "slug": "policy-claim-checker",
+    "featured": false,
+    "kicker": "Engineering case study",
+    "title": "Policy claim checker",
+    "oneLine": "Checks each promise in a support reply against the policy and shows the passage behind each decision.",
+    "content": "If a policy promises free helmets, can an agent also promise locks? I split the reply into claims so the helmet promise can pass while the lock question stays open. Rules catch changed prices and direct contradictions. Only unresolved claims go to the optional model, and a similar passage alone never counts as proof.",
+    "images": [],
+    "githubLink": "https://github.com/Ab-rah/policy-claim-checker",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "Python",
+      "NLP",
+      "Local inference"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/08-policy-claim-checking.md"
+  },
+  {
+    "slug": "reference-data",
+    "featured": false,
+    "kicker": "Engineering case study",
+    "title": "Financial reference data platform",
+    "oneLine": "Turns daily files into Parquet partitions for analysis and serves historical reports through a subscription API.",
+    "content": "A missing day in a report can start with a file that never arrived. I trace the daily download and conversion steps separately from the queries that read the data. DuckDB scans the Parquet partitions for analysis. The ASP.NET reporting API follows a separate path through MySQL stored procedures.",
+    "images": [],
+    "githubLink": "",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "Parquet",
+      "DuckDB",
+      "ASP.NET"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/04-reference-data-platform-parquet.md"
   },
   {
     "slug": "hr-assistant",
     "featured": false,
     "kicker": "Earlier project",
-    "title": "Intelligent HR assistant (RAG)",
+    "title": "Hira — HR talent search",
     "oneLine": "Full-stack assistant for natural-language employee search. A semantic pipeline over SentenceTransformers and FAISS handled vector similarity matching at over 85% relevance accuracy on candidate recommendations, with LLaMA 3 via Ollama generating responses from the retrieved candidates. Query parsing did domain-specific constraint extraction — text-to-number normalisation and HR validation through hybrid keyword and semantic matching.",
     "content": "Full-stack assistant for natural-language employee search. A semantic pipeline over SentenceTransformers and FAISS handled vector similarity matching at over 85% relevance accuracy on candidate recommendations, with LLaMA 3 via Ollama generating responses from the retrieved candidates. Query parsing did domain-specific constraint extraction — text-to-number normalisation and HR validation through hybrid keyword and semantic matching.",
     "images": [],
-    "githubLink": "",
+    "githubLink": "https://github.com/Ab-rah/hira-backend",
     "liveLink": "",
     "meta": [],
     "pipelines": [],
@@ -468,6 +524,195 @@
       "sentence-transformers",
       "LLaMA 3 · Ollama",
       "NLP parsing"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/02-enterprise-rag-pii-masking.md"
+  },
+  {
+    "slug": "web-extraction",
+    "featured": false,
+    "kicker": "Engineering case study",
+    "title": "Reusable web extractors",
+    "oneLine": "Records where each field came from so the next run can find it again.",
+    "content": "A price is only useful if the extractor associates it with the right product. I look for structured payloads first, map field names to a shared vocabulary and save each lookup relative to its record. The resulting plan can be stored as JSON or exported as Python. The study examines when a page change makes a saved plan unsafe to reuse.",
+    "images": [],
+    "githubLink": "",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "Python",
+      "JSON",
+      "Web extraction"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/05-web-extraction-platform.md"
+  },
+  {
+    "slug": "document-ocr",
+    "featured": false,
+    "kicker": "Engineering case study",
+    "title": "Scanned page preparation for OCR",
+    "oneLine": "Splits facing pages and traces column boundaries to keep names and phone numbers together.",
+    "content": "A clean-looking crop can cut off the last digit of a phone number. I kept the original spread as a reference and separated deskewing, column detection and quality scoring. That lets me trace a clipped digit back to the step that moved the boundary and compare scoring changes on identical pixels.",
+    "images": [],
+    "githubLink": "",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "OCR",
+      "Image processing",
+      "Quality control"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/07-document-image-quality.md"
+  },
+  {
+    "slug": "kartz",
+    "featured": false,
+    "kicker": "Engineering case study",
+    "title": "KartZ — cart and checkout",
+    "oneLine": "What happens when two shoppers try to buy the last unit? Follow a cart from the React storefront to a Django transaction.",
+    "content": "I used shared React state to keep the cart drawer and checkout in sync. Django checks stock, creates order lines and clears the cart in one transaction. Payment is simulated. The study explains why SQLite cannot verify production row locking and how a receipt worker could run before the order commits.",
+    "images": [],
+    "githubLink": "https://github.com/Ab-rah/KartZ-UI",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "React",
+      "Django",
+      "Celery"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/09-checkout-consistency.md"
+  },
+  {
+    "slug": "operational-automation",
+    "featured": false,
+    "kicker": "Engineering case study",
+    "title": "Operational automation",
+    "oneLine": "Traces financial data jobs from incoming attachments and market records through report delivery.",
+    "content": "If a job saves an attachment but fails to label the email, the next run can pick it up again. I trace those steps independently. Across mail ingestion, contract symbol generation and reporting, the study identifies what an operator needs to check before retrying a job.",
+    "images": [],
+    "githubLink": "https://github.com/Ab-rah/E-Mail-Extractor",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "ETL",
+      "Email",
+      "Automation"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/10-automation-evidence.md"
+  },
+  {
+    "slug": "process-monitoring",
+    "featured": false,
+    "kicker": "Design study",
+    "title": "Process monitoring kit",
+    "oneLine": "A proposed monitoring agent that distinguishes late files from failed transfers and conversions.",
+    "content": "When a daily file is missing, an operator needs the last successful checkpoint. My design brings the expected delivery window, observed value and supporting evidence into one report. Individual checks exist in separate jobs. Coordinating them through a single agent remains a design proposal.",
+    "images": [],
+    "githubLink": "",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "Monitoring",
+      "Data pipelines",
+      "Agent design"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/03-agentic-monitoring.md"
+  },
+  {
+    "slug": "voice-verification",
+    "featured": false,
+    "kicker": "Design study",
+    "title": "Voice verification agent",
+    "oneLine": "Models employee verification calls so a dropped connection never counts as a refusal.",
+    "content": "I designed separate states for the call attempt and the verification decision. A keypad response can record a choice, but it cannot identify the caller on its own. The design maps interruptions, refusals and uncertain responses to retry or review paths. It has yet to be validated against call records.",
+    "images": [],
+    "githubLink": "",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "State machines",
+      "Voice",
+      "DTMF"
+    ],
+    "studyLink": "https://github.com/Ab-rah/data-ai-case-studies/blob/main/case-studies/06-ai-voice-verification-agent.md"
+  },
+  {
+    "slug": "streax",
+    "featured": false,
+    "kicker": "Personal project",
+    "title": "StreaX — 100-day habit tracker",
+    "oneLine": "Tracks daily activity, streaks and overall progress entirely in the browser.",
+    "content": "A missed day breaks a streak while leaving earlier progress intact. I built a daily editor and a quick toggle that share the same history. The dashboard uses that history to show the current streak alongside completion percentage, focus time, steps and calories. No account is required.",
+    "images": [],
+    "githubLink": "https://github.com/Ab-rah/streak-x",
+    "liveLink": "",
+    "meta": [],
+    "pipelines": [],
+    "architecture": [],
+    "challenges": [],
+    "outcomes": [],
+    "outcomeNote": {
+      "title": "",
+      "body": ""
+    },
+    "stack": [],
+    "tags": [
+      "Next.js",
+      "React",
+      "Client storage"
     ]
   },
   {
@@ -504,7 +749,7 @@
     "oneLine": "Recommends films from user interests using cosine similarity over feature vectors, with a sentiment model classifying review text alongside the recommendations.",
     "content": "Recommends films from user interests using cosine similarity over feature vectors, with a sentiment model classifying review text alongside the recommendations.",
     "images": [],
-    "githubLink": "",
+    "githubLink": "https://github.com/Ab-rah/Movie-Recommendation-System",
     "liveLink": "",
     "meta": [],
     "pipelines": [],
@@ -530,7 +775,7 @@
     "oneLine": "A static React site for a curated watch collection, deployed to AWS S3 behind CloudFront — a small exercise in getting delivery and caching right.",
     "content": "A static React site for a curated watch collection, deployed to AWS S3 behind CloudFront — a small exercise in getting delivery and caching right.",
     "images": [],
-    "githubLink": "",
+    "githubLink": "https://github.com/Ab-rah/chrono-corner",
     "liveLink": "",
     "meta": [],
     "pipelines": [],

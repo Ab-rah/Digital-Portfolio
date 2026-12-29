@@ -315,6 +315,15 @@ export default function ProjectForm({
       </SectionCard>
 
       <SectionCard title="Links">
+        <Field label="Case study link">
+          <input
+            type="url"
+            className={inputClass}
+            value={project.studyLink ?? ""}
+            onChange={(e) => set("studyLink", e.target.value)}
+            placeholder="https://github.com/…"
+          />
+        </Field>
         <Field label="GitHub link">
           <input
             className={inputClass}

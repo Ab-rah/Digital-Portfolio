@@ -1,0 +1,9 @@
+flowchart TD
+    V[Visitor] --> N[Next.js App Router]
+    N --> P[content/projects.json]
+    N --> C[content/portfolio.ts<br/>profile, skills, contact]
+    A[Admin] -->|password + cookie| AD[/admin panel/]
+    AD --> API[/api/projects CRUD/]
+    API --> P
+    PX[proxy.ts<br/>route gate] -.-> AD
+    PX -.-> API

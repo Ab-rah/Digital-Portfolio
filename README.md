@@ -6,6 +6,16 @@ A personal portfolio and project case-study site with a built-in admin panel, so
 
 [Project guide and source map](./project.md)
 
+## Portfolio content and implementation
+
+[Project records](content/projects.json) describe six portfolio entries. The site renders descriptions, diagrams, outcomes and links from those records. The pitch extraction entry is a project account. This repository contains the presentation layer and does not include the audio model or training pipeline.
+
+## Implementation notes
+
+An edit can change its own URL. The upsert looks up the previous slug before writing the new one, which avoids adding a second entry merely because the slug changed. The entire JSON catalogue is written together, so simultaneous editors need coordination.
+
+[Inspect projects.ts](./lib/projects.ts)
+
 ## Features
 
 - **Case-study project pages** — featured projects get a full layout (workflow diagram, architecture notes, challenges, outcomes); others get a lighter write-up, driven by one typed `Project` shape.
@@ -16,29 +26,15 @@ A personal portfolio and project case-study site with a built-in admin panel, so
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    V[Visitor] --> N[Next.js App Router]
-    N --> P[content/projects.json]
-    N --> C[content/portfolio.ts<br/>profile, skills, contact]
-    A[Admin] -->|password + cookie| AD[/admin panel/]
-    AD --> API[/api/projects CRUD/]
-    API --> P
-    PX[proxy.ts<br/>route gate] -.-> AD
-    PX -.-> API
-```
+![Digital-Portfolio — Architecture](docs/diagrams/readme-1.png)
+
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
 ## Workflow and verification
 
-```mermaid
-flowchart TD
-    A(["Open a project link"]) --> B["Resolve the project from JSON"]
-    B --> C{"Matching slug?"}
-    C -->|Yes| D["Render its case study"]
-    C -->|No| E["Display the missing page"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+![Digital-Portfolio — Workflow and verification](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Edit a disposable project in a writable development copy. Reload the public route and verify the edit survives a restart. Check storage persistence before deploying to an ephemeral host.
 

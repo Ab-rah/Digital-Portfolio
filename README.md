@@ -1,3 +1,63 @@
+# Abdhul Rahim — Developer Portfolio
+
+A personal portfolio and project case-study site with a built-in admin panel, so project content can be edited without touching code or redeploying. Content lives in a single JSON file — no database.
+
+## Features
+
+- **Case-study project pages** — featured projects get a full layout (workflow diagram, architecture notes, challenges, outcomes); others get a lighter write-up, driven by one typed `Project` shape.
+- **Admin panel** (`/admin`) — create, edit and delete projects through a form; changes write to `content/projects.json` and appear on the next page load.
+- **Single-password admin auth** — one shared password from the environment, httpOnly cookie, route gating in `proxy.ts`. No user database, by design for a one-person site.
+- **Ambient WebGL background** — a framework-free aurora effect on a fixed canvas, with `prefers-reduced-motion` support and a static-gradient fallback.
+- **Typed content model** — `lib/project-types.ts` defines every field the admin form edits; filesystem access is isolated in a server-only module.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    V[Visitor] --> N[Next.js App Router]
+    N --> P[content/projects.json]
+    N --> C[content/portfolio.ts<br/>profile, skills, contact]
+    A[Admin] -->|password + cookie| AD[/admin panel/]
+    AD --> API[/api/projects CRUD/]
+    API --> P
+    PX[proxy.ts<br/>route gate] -.-> AD
+    PX -.-> API
+```
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Lucide icons · WebGL (custom, no library)
+
+## Getting started
+
+```bash
+npm install
+# create .env.local with: ADMIN_PASSWORD=<your-password>
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+## Project structure
+
+```
+content/     projects.json (the data store) · portfolio.ts (profile copy)
+lib/         project-types.ts (types + helpers) · projects.ts (server-only file I/O)
+app/         pages, project detail routes, admin routes, API routes
+components/  site/ (homepage, contact, background) · admin/ (project form)
+proxy.ts     gates /admin/* and /api/projects/*
+```
+
+## Key decisions & limitations
+
+- **File-backed content over a database**: simplest thing that makes the site editable; the trade-off is it needs a persistent, writable filesystem (VPS/Docker volume/local). On serverless hosts with ephemeral filesystems, admin edits will not persist.
+- **One password, one admin**: matches a personal portfolio; not a multi-user CMS. Use a unique password.
+- Before deploying: set `ADMIN_PASSWORD`, replace the placeholder `metadataBase` domain in `app/layout.tsx`, and add an OpenGraph image.
+
+
+---
+
+## Detailed documentation
+
 # Abdhul Rahim Sheikh M — portfolio
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4.

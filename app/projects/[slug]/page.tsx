@@ -198,7 +198,20 @@ export default async function ProjectPage({
           </section>
         )}
 
-        {project.architecture.length > 0 && (
+        {project.slug === "rag-platform" ? (
+          <section className="mt-16">
+            <h2 className="mb-6 text-3xl font-semibold text-black">One architecture, three applications</h2>
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 md:grid-cols-3">
+              {project.architecture.map(({ term, body }, index) => (
+                <article key={term} className="bg-white p-6">
+                  <span className="font-mono text-xs text-gray-500">0{index + 1}</span>
+                  <h3 className="my-4 font-serif text-2xl text-black">{term}</h3>
+                  <p className="text-[15px] leading-relaxed text-gray-600">{body}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : project.architecture.length > 0 && (
           <section className="mt-16">
             <h2 className="mb-6 font-sans text-3xl font-semibold text-black">Architecture</h2>
             <dl className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)]">
@@ -218,7 +231,7 @@ export default async function ProjectPage({
 
         {project.challenges.length > 0 && (
           <section className="mt-16">
-            <h2 className="mb-6 font-sans text-3xl font-semibold text-black">Hard problems solved</h2>
+            <h2 className="mb-6 font-sans text-3xl font-semibold text-black">Engineering trade-offs</h2>
             <dl className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)]">
               {project.challenges.map((d, i) => (
                 <div key={d.term} className="contents">

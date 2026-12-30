@@ -50,6 +50,7 @@ export interface Project {
   /** true = full case study layout (workflow diagram, architecture, outcomes). false = a lighter single-page write-up. */
   featured: boolean;
   /** Small label above the title, e.g. "System 01" or "Earlier project". */
+  category?: string;
   kicker: string;
   title: string;
   /** One or two sentences — used on the homepage tile and as the page subtitle. */

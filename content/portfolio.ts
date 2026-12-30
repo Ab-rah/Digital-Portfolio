@@ -63,119 +63,23 @@ export const nav = [
 export const profileSection = {
   heading: "An engineer who designs for the failure path first",
   body: [
-    "I work the full stack — React and TypeScript interfaces on the front, FastAPI and PostgreSQL underneath — but the part I care about most is the architecture that connects them. I build systems where being wrong is more expensive than being slow: analytics assistants that put a number in front of a decision-maker, document assistants that answer policy questions people act on. That constraint shapes everything I design, from the interface down to the database: layered services with one direction of dependency, validation that happens in the database rather than in a prompt, and caches that fall through to real work the moment they cannot prove their answer still applies.",
-    "My last two years have run along two tracks. At Exchange Data International I modernised a legacy financial platform — a PHP 5.4 → 8.3 upgrade, a REST layer and Next.js front end on top of it, and a Parquet-based redesign for serving roughly 2 GB/day of historical files. At Information Evolution I act as architect on R&D systems outright: requirements, system design, the full build across frontend and backend, and the support that follows.",
-    "I'm moving deliberately toward solution architecture for distributed systems — capacity models rather than guesses, service objectives you can argue with, and honest documents about what a system cannot yet do.",
-  ],
-  pillars: [
-    {
-      title: "Full stack, architecture-first",
-      body: "React and TypeScript interfaces, FastAPI and PostgreSQL backends, and the retrieval, permission and cache layers that connect them — designed as one system, not handed off in pieces.",
-    },
-    {
-      title: "Full lifecycle ownership",
-      body: "Requirements gathering through production support. Both current platforms were specified, built and documented by me, including the architecture blueprints and the user guides.",
-    },
-    {
-      title: "Modernisation under constraint",
-      body: "Legacy code that still has to run. Runtime upgrades, storage redesigns and API layers delivered incrementally against live business requirements.",
-    },
+    "I build software that helps people find answers in company records. I work across the interface, the search service and the database.",
+    "I start with the question someone needs to answer. Then I work backwards to the source they can check, the records they’re allowed to see and what the product should do when the evidence is incomplete.",
   ],
 };
 
-export interface Workstream {
-  name: string;
-  tag: string;
-  bullets: string[];
-}
-
-export interface Role {
-  title: string;
-  org: string;
-  period: string;
-  summary: string;
-  workstreams: Workstream[];
-}
-
-export const roles: Role[] = [
+export const roles = [
   {
     title: "SDE 2 — Research & Development",
     org: "Information Evolution",
     period: "Jan 2026 — present",
-    summary:
-      "Own the complete software development lifecycle across R&D projects — requirements gathering, solution architecture, system design, development, testing, deployment and post-production support.",
-    workstreams: [
-      {
-        name: "NL→SQL analytics assistant",
-        tag: "System 01",
-        bullets: [
-          "Architected a database-agnostic platform that **introspects any relational schema** and answers questions in plain English, with permission-scoped SQL bound to the requesting user’s allowed tables, columns and rows.",
-          "Redesigned a blocking single-worker pipeline into a fully async architecture, taking it from **~1 to 100+ concurrent users at sub-3-second p95**, down from 6–10 s.",
-          "Built an entity-normalised query template cache with a governed lifecycle, raising simulated cache hit rate from **33.7% to 98.8%** on a 60-entry registry, with a projected 50–75% cut in per-query LLM cost.",
-          "Wrote the AST-based verification pipeline and the v2.0 target-state architecture blueprint, including capacity model and service objectives.",
-        ],
-      },
-      {
-        name: "DocX_Chatbot RAG platform",
-        tag: "System 02",
-        bullets: [
-          "Led design and development of a production-grade RAG backend for multi-format enterprise document Q&A, with **hybrid retrieval, multi-tenant knowledge bases and multi-model generation**.",
-          "Delivered the full product surface: ingestion, chunking, retrieval, reranking, grounded and cited generation, per-chat-app configuration, and a chat history subsystem with scoped and cross-KB search.",
-          "Implemented JWT auth with token revocation, owner/shared authorisation, and a **PII-masking layer** that redacts sensitive entities from retrieved context before it reaches any model.",
-        ],
-      },
-      {
-        name: "Platform migration",
-        tag: "Also",
-        bullets: [
-          "Ported a Next.js application to **Django templates** with server-side form handling and ORM persistence — including honeypot spam protection and a Post/Redirect/Get flow.",
-          "Migrated the database backend from **MongoDB to PostgreSQL**, using Django’s ORM abstraction so the change stayed in configuration rather than application code.",
-        ],
-      },
-    ],
+    summary: "I lead the design and development of applied AI tools, from gathering requirements with teams to deploying and supporting the software in production.",
   },
   {
     title: "Junior Software Developer",
     org: "Exchange Data International",
     period: "Dec 2023 — Jan 2026",
-    summary:
-      "Financial data engineering and legacy modernisation — ingestion pipelines that had to run every day, and a platform that had to keep running while it was rebuilt.",
-    workstreams: [
-      {
-        name: "Symbol Master modernisation",
-        tag: "Legacy platform",
-        bullets: [
-          "Led end-to-end modernisation of a legacy platform, **upgrading PHP 5.4 → 8.3**, resolving deprecated functionality and improving system stability.",
-          "Delivered the full lifecycle from planning and stakeholder engagement through deployment, and authored a **high-level architectural proposal** as the blueprint for long-term modernisation.",
-          "Architected phase two: a scalable **REST API layer** and a Next.js UI, improving maintainability and front-end responsiveness.",
-          "Replaced traditional database ingestion with a **Parquet-based columnar architecture** for serving ~2 GB/day of historical file offerings, reducing storage cost and improving access performance.",
-        ],
-      },
-      {
-        name: "RPA & ETL automation",
-        tag: "Financial data",
-        bullets: [
-          "Designed, built and deployed **15+ RPA bots** (Python, Selenium, BeautifulSoup, pandas) automating extraction, transformation and normalisation of high-volume financial datasets — corporate actions, index and ETF fund data, market news, pricing feeds and regulatory filings.",
-          "Built a scalable ingestion framework spanning public websites, APIs, email and internal systems, powering **daily ETL pipelines** into MySQL and MongoDB, and exported as JSON/XML over SFTP and REST.",
-        ],
-      },
-      {
-        name: "Symphony EDI bot",
-        tag: "Inherited system",
-        bullets: [
-          "Took full ownership after a team transition and kept development and operations continuous.",
-          "Improved system performance by **40%** through Redis caching and optimised data access, integrated MongoDB, and maintained the Flask APIs and Jinja interfaces.",
-        ],
-      },
-      {
-        name: "FII enterprise application",
-        tag: "Full stack",
-        bullets: [
-          "Contributed to an internal enterprise application with **46+ dynamic data-entry screens**, implementing validation logic and API-based search across .NET, Bootstrap, jQuery and SQL.",
-          "Built a centralised dropdown management system and a **role-based access control framework**, improving security and maintainability.",
-        ],
-      },
-    ],
+    summary: "I automated daily financial data processing and modernised a legacy web platform while keeping existing reporting services running.",
   },
 ];
 
